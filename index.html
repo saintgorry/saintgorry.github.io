@@ -45,6 +45,7 @@ html[data-lang=es] [lang=en],html[data-lang=en] [lang=es]{display:none!important
 .ch{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--t,0)*1ms + var(--i)*38ms)}
 .on .ch{transform:none}
 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.wd{display:inline-block;white-space:nowrap}
 .zoom{transform:scale(1.07);transition:transform 2.6s cubic-bezier(.2,.6,.2,1)}
 .on .zoom{transform:scale(1)}
 .wipe{clip-path:inset(0 100% 0 0);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--t,0)*1ms)}
@@ -177,7 +178,7 @@ const S=(es,en)=>({es,en});
 const tx=o=>o?`<span lang="es">${o.es}</span><span lang="en">${o.en}</span>`:'';
 const im=f=>`img/${f}.jpg`;
 let ci=0; // char index helper
-const split=(txt,t=0)=>txt.split('\n').map(l=>`<span class="ln">${[...l].map((c,i)=>`<span class="ch" style="--i:${i};--t:${t}">${c===' '?'&nbsp;':c}</span>`).join('')}</span>`).join('');
+const split=(txt,t=0)=>txt.split('\n').map(l=>{let i=0;return `<span class="ln">${l.split(' ').map(w=>`<span class="wd">${[...w].map(c=>`<span class="ch" style="--i:${i++};--t:${t}">${c}</span>`).join('')}</span>`).join(' ')}</span>`}).join('');
 const rv=(h,t)=>`<div class="rv" style="--t:${t}">${h}</div>`;
 const folio=(name,lt)=>`<div class="folio${lt?' lt':''}"><i>${name}</i><span class="pg"></span></div>`;
 
