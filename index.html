@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santiago Gomez Ribera — Portafolio de arquitectura</title>
+<meta name="claude:search" content="Portafolio interactivo de arquitectura y visualización en láminas A3 horizontales, bilingüe español e inglés. Las láminas se pasan como páginas de un libro y los títulos aparecen letra por letra sobre renders a sangre completa. Incluye perfil, índice, cinco proyectos con planos de apoyo y contacto, al estilo de una revista de arquitectura.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Plan: stage = walnut from the renders; sheet = white A3 paper; Bodoni Moda (display, editorial high contrast) + Jost (Futura-like, architectural). One bold move: titles that cross the paper/image edge and change colour. */
+:root{--stage:#2a241f;--paper:#ffffff;--ink:#1b1916;--stone:#8e8880;--olive:#5b6338;--W:1587px;--H:1123px;--d:"Bodoni Moda",Didot,Georgia,serif;--s:Jost,"Futura",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--stage);color:var(--ink);overflow:hidden}
+body{font:300 16px/1.6 var(--s)}
+img{display:block}
+html[data-lang=es] [lang=en],html[data-lang=en] [lang=es]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stage{position:fixed;inset:30px 0 64px;display:grid;place-items:center}
+.fit{position:relative}
+.book{position:absolute;left:0;top:0;width:var(--W);height:var(--H);transform-origin:0 0;perspective:3200px}
+.sheet{position:absolute;inset:0;background:var(--paper);overflow:hidden;visibility:hidden;transform-origin:0 50%;box-shadow:0 30px 80px rgba(0,0,0,.45);backface-visibility:hidden}
+.sheet.cur{visibility:visible;z-index:3}
+.sheet.under{visibility:visible;z-index:2}
+.sheet.top{visibility:visible;z-index:4}
+.sheet::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.0),rgba(0,0,0,.35));opacity:0;pointer-events:none}
+.sheet.out{animation:turnOut .95s cubic-bezier(.6,.05,.3,1) forwards}
+.sheet.out::after{animation:shade .95s forwards}
+.sheet.in{animation:turnIn .95s cubic-bezier(.6,.05,.3,1) forwards}
+.sheet.in::after{animation:shade .95s reverse forwards}
+@keyframes turnOut{to{transform:rotateY(-98deg)}}
+@keyframes turnIn{from{transform:rotateY(-98deg)}to{transform:rotateY(0)}}
+@keyframes shade{to{opacity:1}}
+.under-shadow{position:absolute;inset:0;pointer-events:none}
+
+/* reveal system */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--t,0)*1ms)}
+.on .rv{opacity:1;transform:none}
+.ch{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--t,0)*1ms + var(--i)*38ms)}
+.on .ch{transform:none}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.zoom{transform:scale(1.07);transition:transform 2.6s cubic-bezier(.2,.6,.2,1)}
+.on .zoom{transform:scale(1)}
+.wipe{clip-path:inset(0 100% 0 0);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--t,0)*1ms)}
+.on .wipe{clip-path:inset(0 0 0 0)}
+
+/* shared sheet parts */
+.ab{position:absolute}
+.cover-img{inset:0;width:100%;height:100%;object-fit:cover}
+.folio{position:absolute;left:64px;right:64px;bottom:34px;display:flex;justify-content:space-between;font-size:13px;color:var(--stone);letter-spacing:.02em}
+.folio.lt{color:rgba(255,255,255,.8)}
+.folio i{font:italic 400 15px var(--d)}
+.kick{font:italic 400 24px/1.2 var(--d);color:var(--olive)}
+.body{font-size:16.5px;line-height:1.65;max-width:56ch;margin:0}
+dl.meta{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 16px;margin:0;font-size:14px;line-height:1.4}
+dl.meta dt{color:var(--stone)}dl.meta dd{margin:0}
+figure{margin:0}
+figcaption{font:italic 400 17px var(--d);color:var(--stone);padding-top:12px}
+.img{width:100%;height:100%;object-fit:cover}
+.clip{overflow:hidden}
+</style>
+
+<style>
+/* cover */
+.s-cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,0) 40%,rgba(20,16,12,.62) 100%)}
+.s-cover h1{position:absolute;left:64px;bottom:96px;margin:0;font:400 176px/.88 var(--d);color:#fff;letter-spacing:-.02em}
+.s-cover h1 .it{display:block;font-style:italic;font-size:.62em;letter-spacing:0}
+.s-cover .side{position:absolute;right:64px;top:120px;width:330px;text-shadow:0 1px 18px rgba(0,0,0,.35);color:#fff;font-size:15px;line-height:1.55}
+.s-cover .side b{display:block;font:italic 400 30px/1.1 var(--d);margin-bottom:12px}
+.s-cover .top{position:absolute;left:64px;right:64px;top:44px;display:flex;justify-content:space-between;color:#fff;font:italic 400 20px var(--d)}
+</style>
+
+<style>
+/* title sheet: the title runs across paper and image, ink on paper and white on the render */
+.s-title .pic{position:absolute;top:0;bottom:0;left:var(--x);right:0}
+.s-title .tt{position:absolute;top:0;bottom:0;overflow:hidden}
+.s-title .tt.a{left:0;width:var(--x)}
+.s-title .tt.b{left:var(--x);right:0}
+.s-title h2{position:absolute;top:150px;margin:0;font:400 var(--fs,176px)/.88 var(--d);letter-spacing:-.025em;white-space:nowrap}
+.s-title .tt.a h2{left:64px;color:var(--ink)}
+.s-title .tt.b h2{left:calc(64px - var(--x));color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.15)}
+
+.s-title .kick{position:absolute;left:64px;top:84px;width:calc(var(--x) - 110px)}
+.s-title .award{position:absolute;right:64px;top:84px;font:italic 400 64px/1 var(--d);color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.3)}
+.s-title .award::before{content:"";display:block;width:64px;height:1px;background:#fff;margin:0 0 18px auto}
+.s-title .txt{position:absolute;left:64px;bottom:88px;width:calc(var(--x) - 110px);display:grid;gap:22px}
+.s-title .sub2{font:italic 400 30px/1.15 var(--d)}
+.s-title .body{font-size:15.5px;line-height:1.6}
+</style>
+
+<style>
+.s-full .cap{position:absolute;left:64px;bottom:72px;font:italic 400 26px var(--d);color:#fff;text-shadow:0 1px 20px rgba(0,0,0,.35)}
+.s-row{padding:96px 64px 110px}
+.s-row .grid{display:grid;gap:28px;height:100%;grid-template-columns:var(--cols)}
+.s-row figure{display:flex;flex-direction:column;min-height:0}
+.s-row figure .clip{flex:1;min-height:0}
+.s-row .hd{position:absolute;left:64px;top:40px;font:italic 400 22px var(--d);color:var(--ink)}
+.s-pano .wrap{position:absolute;left:0;right:0;top:420px}
+.s-pano h3{position:absolute;left:64px;top:190px;margin:0;font:400 92px/1 var(--d);letter-spacing:-.02em}
+.s-pano .note{position:absolute;right:64px;top:214px;width:420px}
+.s-pano figcaption{padding-left:64px}
+.s-split .pic{position:absolute;left:0;top:0;bottom:0;width:var(--w)}
+.s-split .txt{position:absolute;left:calc(var(--w) + 72px);right:64px;top:96px;bottom:110px;display:flex;flex-direction:column;justify-content:space-between}
+.s-split h3{margin:0;font:400 64px/1.02 var(--d);letter-spacing:-.015em}
+.s-split h4{margin:0 0 6px;font:400 26px var(--d)}
+.s-split p{margin:0 0 20px}
+.s-tech{padding:96px 64px 110px}
+.s-tech .grid{display:grid;gap:32px 40px;height:100%;grid-template-columns:var(--cols);grid-template-rows:var(--rows,1fr)}
+.s-tech figure{display:flex;flex-direction:column;min-height:0}
+.s-tech figure .clip{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.s-tech .clip img{max-width:100%;max-height:100%;object-fit:contain}
+.s-tech .hd{position:absolute;left:64px;top:40px;font:italic 400 22px var(--d)}
+</style>
+
+<style>
+.s-profile .pic{position:absolute;left:0;top:0;bottom:0;width:640px}
+.s-profile .col{position:absolute;left:712px;right:64px;top:96px;bottom:100px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px 56px;align-content:space-between}
+.s-profile .col>:nth-child(2),.s-profile .col>:nth-child(3){grid-column:1}.s-profile .col>:nth-child(4){grid-column:2;grid-row:2/4}.s-profile dl.cv{grid-template-columns:120px minmax(0,1fr)}
+.s-profile h2{grid-column:1/-1;margin:0;font:400 150px/.9 var(--d);letter-spacing:-.025em}
+.s-profile .lead{font:400 23px/1.45 var(--d);margin:0}
+.s-profile ul{list-style:none;margin:0;padding:0;font-size:16px}
+.s-profile li{padding:7px 0;border-bottom:1px solid #e6e3de}
+.s-profile .sm{color:var(--stone);font-size:14px;margin-bottom:6px}
+.s-index{padding:96px 64px 110px}
+.s-index h2{margin:0;font:italic 400 34px var(--d);color:var(--olive)}
+.s-index ol{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--ink)}
+.s-index li{border-bottom:1px solid #e6e3de}
+.s-index button{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 380px 90px;align-items:baseline;gap:24px;width:100%;padding:18px 0}
+.s-index button:focus-visible{outline:2px solid var(--olive);outline-offset:4px}
+.s-index b{font:400 78px/1 var(--d);letter-spacing:-.02em;transition:letter-spacing .5s,font-style .3s}
+.s-index button:hover b{font-style:italic;letter-spacing:0}
+.s-index .k{font:italic 400 20px var(--d);color:var(--stone)}
+.s-index .n{text-align:right;font-size:15px;color:var(--stone)}
+.s-back{background:var(--ink);color:var(--paper)}
+.s-back h2{position:absolute;left:64px;top:96px;margin:0;font:400 210px/.86 var(--d);letter-spacing:-.03em}
+.s-back .c{position:absolute;left:64px;bottom:110px;display:grid;grid-template-columns:repeat(4,auto);gap:72px;font-size:18px}
+.s-back .c em{display:block;font-style:italic;font:italic 400 18px var(--d);color:#b9b3aa;margin-bottom:6px}
+.s-back a{color:inherit;text-decoration:none}
+</style>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:14px;padding:0 20px;color:#e9e3da;font-size:14px}
+.bar button{font:400 14px var(--s);color:inherit;background:none;border:1px solid rgba(233,227,218,.28);border-radius:99px;min-height:40px;min-width:44px;padding:0 16px;cursor:pointer}
+.bar button:hover{border-color:#e9e3da}
+.bar button:focus-visible{outline:2px solid #c9b98f;outline-offset:2px}
+.bar button[aria-pressed=true]{background:#e9e3da;color:var(--stage)}
+.bar .cnt{font:italic 400 18px var(--d);min-width:84px;text-align:center}
+.bar .nm{font:italic 400 18px var(--d);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .prog{position:absolute;left:0;top:0;height:1px;background:#c9b98f;transition:width .6s}
+.bar .lg{display:flex;gap:4px}
+@media(max-width:640px){.bar .nm{display:none}.bar{justify-content:center}.bar #idx{display:none}}
+.hint{position:fixed;left:50%;top:6px;transform:translateX(-50%);color:#cfc7bb;font:italic 400 15px var(--d);opacity:.85;transition:opacity .8s;pointer-events:none;text-align:center}
+@media(orientation:portrait) and (max-width:700px){.hint.rot{opacity:.9}}
+</style>
+
+<div class="stage" id="stage"><div class="fit" id="fit"><div class="book" id="book"></div></div></div>
+<div class="hint" id="hint"><span lang="es">Usa las flechas, la rueda o desliza para pasar de lámina</span><span lang="en">Use the arrow keys, scroll or swipe to turn the sheets</span></div>
+<nav class="bar" aria-label="Navegación">
+  <div class="prog" id="prog"></div>
+  <span class="nm">Santiago Gomez Ribera</span>
+  <button id="idx"><span lang="es">Índice</span><span lang="en">Index</span></button>
+  <button id="prev" aria-label="Lámina anterior">←</button>
+  <span class="cnt" id="cnt">1 / 1</span>
+  <button id="next" aria-label="Lámina siguiente">→</button>
+  <span class="lg"><button id="b-es" aria-pressed="true">ES</button><button id="b-en" aria-pressed="false">EN</button></span>
+</nav>
+
+<script>
+{
+const S=(es,en)=>({es,en});
+const tx=o=>o?`<span lang="es">${o.es}</span><span lang="en">${o.en}</span>`:'';
+const im=f=>`img/${f}.jpg`;
+let ci=0; // char index helper
+const split=(txt,t=0)=>txt.split('\n').map(l=>`<span class="ln">${[...l].map((c,i)=>`<span class="ch" style="--i:${i};--t:${t}">${c===' '?'&nbsp;':c}</span>`).join('')}</span>`).join('');
+const rv=(h,t)=>`<div class="rv" style="--t:${t}">${h}</div>`;
+const folio=(name,lt)=>`<div class="folio${lt?' lt':''}"><i>${name}</i><span class="pg"></span></div>`;
+
+const P=[
+ {id:'tram',t:'Summer\nGathering',name:'Summer Gathering',x:600,fs:168,
+  kick:S('Concurso, Desafío Tramontina','Competition, Tramontina Challenge'),
+  d:S('Inspirado en la esencia de una casa de verano, el proyecto propone una arquitectura abierta donde la luz, la brisa y la vegetación se integran a la vida cotidiana. La cocina deja de ser solo un lugar de trabajo y se convierte en el corazón del hogar: un espacio donde cocinar es una experiencia compartida.',
+      'Inspired by the essence of a summer house, the project proposes an open architecture where light, breeze and vegetation become part of everyday life. The kitchen goes beyond its traditional role and becomes the heart of the home: a place where cooking turns into a shared experience.'),
+  m:[[S('Año','Year'),S('2026','2026')],[S('Diseño arquitectónico','Architectural design'),S('Santiago Gomez Ribera','Santiago Gomez Ribera')],[S('Interiorismo','Interior design'),S('Arq. Fabio Eguez Figueroa','Arch. Fabio Eguez Figueroa')],[S('Render y postproducción','Rendering and post-production'),S('Santiago Gomez Ribera','Santiago Gomez Ribera')],[S('Herramientas','Tools'),S('SketchUp, D5 Render, Photoshop, Illustrator','SketchUp, D5 Render, Photoshop, Illustrator')],[S('Programa','Program'),S('Bar y sala de estar, cocina principal con isla, cocina de apoyo con coffee station, comedor, galería con jardín y piscina','Bar and living room, main kitchen with island, support kitchen with coffee station, dining room, gallery with garden and pool')]],
+  hero:'tram-t9',
+  sheets:[
+   {k:'pano',f:'tram-01',h:S('Una sola nave','One single hall'),n:S('Bar, sala de estar, comedor y cocina se suceden en un mismo espacio continuo, abierto a la luz y a la vegetación.','Bar, living room, dining room and kitchen follow one another in a single continuous space, open to light and greenery.'),c:S('Vista longitudinal del conjunto','Longitudinal view of the whole space')},
+   {k:'full',f:'tram-04',c:S('Comedor','Dining room')},
+   {k:'row',cols:'1fr 1fr',it:[['tram-05',S('Cocina principal con isla','Main kitchen with island')],['tram-06',S('Isla y desayunador','Island and breakfast bar')]]},
+   {k:'row',cols:'1.15fr 1fr',it:[['tram-07',S('Cocina','Kitchen')],['tram-08',S('Cocina principal','Main kitchen')]]},
+   {k:'tech',cols:'1.25fr 1fr',rows:'1fr 1fr',it:[['tram-planta',S('Planta amoblada','Furnished plan'),'grid-row:1/3'],['tram-corte',S('Corte','Section')],['tram-axo',S('Axonometría','Axonometric view')]]}
+  ]},
+ {id:'bosque',t:'Bosque\nAlto',name:'Bosque Alto',x:560,fs:180,
+  kick:S('Proyecto académico, Diseño 6, UPSA','Academic project, Design 6, UPSA'),
+  sub:S('Monoambiente para adultos mayores','Studio apartment for older adults'),
+  d:S('Monoambiente de 47,02 m² dentro del edificio híbrido Bosque Alto, una residencia para adultos mayores en Santa Cruz de la Sierra. El interior está pensado para una persona mayor: ducha a ras de piso con barra de apoyo, revestimientos de madera, mármol veteado en la cocina y piso tipo terrazo.',
+      'A 47.02 m² studio apartment in the Bosque Alto hybrid building, a residence for older adults in Santa Cruz de la Sierra. The interior is designed for an older person: a curbless shower with a grab bar, wood cladding, veined marble in the kitchen and terrazzo-style flooring.'),
+  m:[[S('Año','Year'),S('2025','2025')],[S('Diseño funcional','Functional design'),S('Santiago Gomez Ribera','Santiago Gomez Ribera')],[S('Interiorismo','Interior design'),S('Arq. Fabio Eguez Figueroa','Arch. Fabio Eguez Figueroa')],[S('Render y postproducción','Rendering and post-production'),S('Santiago Gomez Ribera','Santiago Gomez Ribera')],[S('Herramientas','Tools'),S('Revit (edificio), SketchUp (monoambiente), D5 Render, Photoshop, Illustrator','Revit (building), SketchUp (studio), D5 Render, Photoshop, Illustrator')],[S('Superficie','Area'),S('47,02 m², altura libre 2,70 m','47.02 m², 2.70 m ceiling height')]],
+  hero:'bosque-01',
+  sheets:[
+   {k:'row',cols:'1fr 1fr',it:[['bosque-02',S('Comedor y dormitorio','Dining and sleeping area')],['bosque-03',S('Sala y comedor','Living and dining area')]]},
+   {k:'full',f:'bosque-04',c:S('Vista general del monoambiente','Overall view of the studio')},
+   {k:'row',cols:'1fr 1fr',it:[['bosque-05',S('Cocina','Kitchen')],['bosque-06',null]]},
+   {k:'row',cols:'1fr 1fr',it:[['bosque-07',S('Acceso y escritorio','Entrance and desk')],['bosque-08',S('Baño con ducha a ras de piso','Bathroom with curbless shower')]]},
+   {k:'tech',cols:'1fr 1fr',rows:'1.25fr 1fr',it:[['bosque-planta',S('Planta, Departamento A','Plan, Apartment A'),'grid-column:1/3'],['bosque-corte1',S('Corte longitudinal','Longitudinal section')],['bosque-corte2',S('Corte longitudinal','Longitudinal section')]]}
+  ]},
+ {id:'sumi',t:'Banca\nSumi',name:'Banca Sumi',x:560,fs:190,
+  kick:S('Encargo de visualización, mobiliario','Visualization commission, furniture'),
+  d:S('Banca en madera de roble quemado con acabado de poro abierto. Su nombre, Sumi, alude al tono negro tinta o carbón de la madera ebanizada y al contraste gráfico que genera con su entorno.','A bench in charred oak with an open-grain finish. Its name, Sumi, refers to the ink-black, charcoal tone of the ebonized wood and the graphic contrast it creates with its surroundings.'),
+  m:[[S('Año','Year'),S('2026','2026')],[S('Diseño','Design'),S('Arq. Fabio Eguez Figueroa','Arch. Fabio Eguez Figueroa')],[S('Render y postproducción','Rendering and post-production'),S('Santiago Gomez Ribera','Santiago Gomez Ribera')],[S('Herramientas','Tools'),S('SketchUp, D5 Render, Photoshop, Illustrator','SketchUp, D5 Render, Photoshop, Illustrator')],[S('Material','Material'),S('Roble quemado, acabado poro abierto','Charred oak, open-grain finish')]],
+  hero:'sumi-01',
+  sheets:[
+   {k:'full',f:'sumi-02',c:S('Detalle','Detail')},
+   {k:'row',cols:'1fr 1fr',it:[['sumi-03',null],['sumi-04',null]]},
+   {k:'row',cols:'1fr 1fr',it:[['sumi-05',null],['sumi-06',null]]}
+  ]},
+ {id:'depto',t:'Departamento\n003',name:'Departamento 003',x:560,fs:150,
+  kick:S('Encargo de visualización, interiorismo','Visualization commission, interior design'),
+  d:S('Departamento doble de dos dormitorios, un baño, cocina, comedor y sala, amoblado en estilo contemporáneo. Las áreas sociales combinan tonos neutros con acentos en verde y madera oscura, y una estantería iluminada acompaña la sala.',
+      'Double apartment with two bedrooms, one bathroom, kitchen, dining and living room, furnished in a contemporary style. The social areas pair neutral tones with green and dark-wood accents, and a lit shelving wall frames the living room.'),
+  m:[[S('Año','Year'),S('2026','2026')],[S('Diseño','Design'),S('Arq. Fabio Eguez Figueroa','Arch. Fabio Eguez Figueroa')],[S('Render y postproducción','Rendering and post-production'),S('Santiago Gomez Ribera','Santiago Gomez Ribera')],[S('Herramientas','Tools'),S('SketchUp, D5 Render, Photoshop, Illustrator','SketchUp, D5 Render, Photoshop, Illustrator')],[S('Programa','Program'),S('2 dormitorios, 1 baño, cocina, comedor y sala','2 bedrooms, 1 bathroom, kitchen, dining and living room')]],
+  hero:'depto-01',
+  sheets:[
+   {k:'row',cols:'1fr 1fr',it:[['depto-02',S('Comedor','Dining area')],['depto-03',S('Sala','Living room')]]},
+   {k:'full',f:'depto-04',c:null},
+   {k:'row',cols:'1fr 1fr 1fr',it:[['depto-05',null],['depto-06',null],['depto-07',null]]}
+  ]},
+ {id:'cruces',t:'Plaza\nLas Cruces',name:'Plaza Las Cruces',x:600,fs:168,
+  kick:S('Concurso FADU/UPSA, diseño urbano','FADU/UPSA competition, urban design'),award:S('Primer lugar','First prize'),
+  d:S('Nueva plaza para la comunidad de Las Cruces, en Porongo, concebida como un espacio integrador, simbólico y multifuncional. Sus plataformas siguen la pendiente natural del terreno.',
+      'A new square for the Las Cruces community in Porongo, conceived as an inclusive, symbolic and multifunctional space. Its platforms follow the natural slope of the site.'),
+  m:[[S('Resultado','Result'),S('Primer lugar, premio de Bs 7.000','First prize, Bs 7,000 award')],[S('Año','Year'),S('2025','2025')],[S('Diseño, render y postproducción','Design, rendering and post-production'),S('Santiago Gomez Ribera','Santiago Gomez Ribera')],[S('Herramientas','Tools'),S('SketchUp, D5 Render, Photoshop, Illustrator','SketchUp, D5 Render, Photoshop, Illustrator')],[S('Ubicación','Location'),S('Las Cruces, Porongo, Santa Cruz, Bolivia','Las Cruces, Porongo, Santa Cruz, Bolivia')],[S('Materiales','Materials'),S('Piedra laja clara, concreto expuesto, madera oscura','Light flagstone, exposed concrete, dark wood')],],
+  hero:'cruces-01',
+  sheets:[
+   {k:'row',cols:'1fr 1fr',it:[['cruces-02',S('Acceso','Entrance')],['cruces-04',S('Recorridos y luminarias','Paths and lighting')]]},
+   {k:'split',f:'cruces-03',w:1000,h:S('La cancha como anfiteatro','The pitch as an amphitheatre'),
+    p:[[S('Graderías','Stepped seating'),S('La cancha de fútbol se conserva como núcleo por su valor comunitario. Con graderías, escaleras y una malla desmontable se convierte en un anfiteatro al aire libre para actos conmemorativos, religiosos y culturales.','The football pitch is kept as the core for its community value. With stepped seating, stairs and a removable net it becomes an open-air amphitheatre for commemorative, religious and cultural events.')],
+       [S('Símbolo','Symbol'),S('Bancas y luminarias toman la forma de la cruz: un gesto sutil que evoca la identidad del lugar sin recurrir a lo literal.','Benches and lamp posts take the form of the cross: a subtle gesture that evokes local identity without being literal.')]]},
+   {k:'row',cols:'1.5fr 1fr',it:[['cruces-05',S('Pérgolas y mesas comunitarias','Pergolas and community tables')],['cruces-06',S('Área infantil y zona de permanencia','Play area and seating zone')]]},
+   {k:'tech',cols:'1.3fr 1fr',rows:'1fr 1fr',it:[['cruces-planta',S('Planta general, esc. 1:500','Site plan, 1:500'),'grid-row:1/3'],['cruces-zonas',S('Zonificación','Zoning')],['cruces-mobiliario',S('Bancas y luminarias en forma de cruz','Cross-shaped benches and lamp posts')]]},
+   {k:'tech',cols:'1fr',rows:'1fr',it:[['cruces-corte',S('Corte A–A’, esc. 1:150','Section A–A’, 1:150')]]}
+  ]},
+ {id:'cafe',t:'Café\nNorma',name:'Café Norma',x:560,fs:190,
+  kick:S('Encargo de visualización, cafetería','Visualization commission, coffee shop'),
+  d:S('Cafetería de especialidad de estilo mid-century, con revestimientos de madera cálida, iluminación en rieles y una barra que organiza el salón.','Mid-century style specialty coffee shop, with warm wood cladding, track lighting and a counter that organizes the room.'),
+  m:[[S('Año','Year'),S('2026','2026')],[S('Diseño','Design'),S('Arq. Fabio Eguez Figueroa','Arch. Fabio Eguez Figueroa')],[S('Render y postproducción','Rendering and post-production'),S('Santiago Gomez Ribera','Santiago Gomez Ribera')],[S('Herramientas','Tools'),S('SketchUp, D5 Render, Photoshop, Illustrator','SketchUp, D5 Render, Photoshop, Illustrator')],[S('Uso','Use'),S('Cafetería de especialidad','Specialty coffee shop')]],
+  hero:'cafe-01',
+  sheets:[
+   {k:'row',cols:'1fr 1fr',it:[['cafe-02',S('Barra de café','Coffee bar')],['cafe-03',null]]},
+   {k:'full',f:'cafe-04',c:S('Salón','Seating area')},
+   {k:'row',cols:'1fr 1fr',it:[['cafe-05',null],['cafe-06',null]]},
+   {k:'row',cols:'1fr 1fr 1fr',it:[['cafe-07',null],['cafe-08',null],['cafe-09',null]]}
+  ]}
+];
+
+const html=[], meta=[];
+const add=(cls,h,name)=>{html.push(`<section class="sheet ${cls}">${h}</section>`);meta.push(name)};
+
+add('s-cover',`<img class="ab cover-img zoom" src="${im('tram-cover')}" alt="Summer Gathering, comedor">
+ <div class="shade"></div>
+ <div class="top rv" style="--t:900"><span>${tx(S('Portafolio de arquitectura','Architecture portfolio'))}</span><span>2026</span></div>
+ <h1>${split('Santiago\nGomez Ribera',300)}<span class="it" lang="es">${split('Renders & visualización',1100)}</span><span class="it" lang="en">${split('Renders & visualization',1100)}</span></h1>
+ <div class="side rv" style="--t:1500"><b>Summer Gathering</b>${tx(S('Desafío Tramontina. Estudiante de quinto año de Arquitectura, Universidad Privada de Santa Cruz de la Sierra (UPSA).','Tramontina Challenge. Fifth-year Architecture student, Universidad Privada de Santa Cruz de la Sierra (UPSA).'))}</div>`,'');
+
+add('s-profile',`<div class="pic clip"><img class="img zoom" src="${im('santiago')}" alt="Santiago Gomez Ribera" style="object-position:50% 20%"></div>
+ <div class="col">
+  <h2>${split(document.documentElement.lang==='en'?'Profile':'Perfil',100)}</h2>
+  <div class="rv" style="--t:600"><p class="lead">${tx(S('Soy estudiante de quinto año de Arquitectura en la UPSA, con una inclinación clara por la imagen. Me defino como una persona carismática y creativa, con comunicación efectiva, facilidad para adaptarme y para trabajar en equipo. Mi objetivo es especializarme en renders y postproducción.','I am a fifth-year Architecture student at UPSA with a clear inclination towards the image. I see myself as a charismatic and creative person, an effective communicator who adapts easily and works well in a team. My goal is to specialize in rendering and post-production.'))}</p></div>
+  <div class="rv" style="--t:850"><dl class="meta cv">
+   <dt>${tx(S('Formación','Education'))}</dt><dd>${tx(S('Arquitectura, UPSA. Último año en 2027 (tesis); egreso en 2028','Architecture, UPSA. Final year in 2027 (thesis); graduating in 2028'))}</dd>
+   <dt>${tx(S('Idiomas','Languages'))}</dt><dd>${tx(S('Español, inglés B2+','Spanish, English B2+'))}</dd>
+   <dt>${tx(S('Disponibilidad','Availability'))}</dt><dd>${tx(S('Tiempo completo, preferentemente a distancia','Full time, preferably remote'))}</dd>
+   <dt>${tx(S('Flujo de trabajo','Workflow'))}</dt><dd>${tx(S('Modelado en SketchUp, render en D5, postproducción en Photoshop e Illustrator','SketchUp modelling, D5 rendering, Photoshop and Illustrator post-production'))}</dd>
+  </dl></div>
+  <div class="rv" style="--t:1000"><div class="sm">Software</div><ul><li>SketchUp</li><li>Revit</li><li>AutoCAD</li><li>D5 Render</li><li>Photoshop</li><li>Illustrator</li><li>Excel</li><li>${tx(S('Herramientas de IA (Claude)','AI tools (Claude)'))}</li></ul></div>
+  <div class="rv" style="--t:1050;grid-column:1/-1;display:flex;gap:64px;font-size:16px"><div><div class="sm">${tx(S('Correo','Email'))}</div>santiagomribe@gmail.com</div><div><div class="sm">${tx(S('Teléfono','Phone'))}</div>+591 60898075</div><div><div class="sm">${tx(S('Ciudad','City'))}</div>Santa Cruz de la Sierra, Bolivia</div></div>
+ </div>${folio('Santiago Gomez Ribera')}`,'');
+
+const idxAt=html.length; add('s-index','','');
+
+const starts={};
+for(const p of P){
+ starts[p.id]=html.length;
+ const T=p.t, X=p.x;
+ add('s-title',`<div class="pic clip" style="--x:${X}px"><img class="img zoom" src="${im(p.hero)}" alt="${p.name}"></div>
+  <div class="tt a" style="--x:${X}px"><h2 style="--fs:${p.fs}px">${split(T,250)}</h2></div>
+  <div class="tt b" style="--x:${X}px"><h2 style="--fs:${p.fs}px">${split(T,250)}</h2></div>
+  <div class="kick rv" style="--t:100;--x:${X}px">${tx(p.kick)}</div>${p.award?`<div class="award rv" style="--t:1500">${tx(p.award)}</div>`:''}
+  <div class="txt" style="--x:${X}px">${p.sub?rv(`<div class="sub2">${tx(p.sub)}</div>`,700):''}${rv(`<p class="body">${tx(p.d)}</p>`,900)}${rv(`<dl class="meta">${p.m.map(([a,b])=>`<dt>${tx(a)}</dt><dd>${tx(b)}</dd>`).join('')}</dl>`,1100)}</div>
+  ${folio(p.name)}`,p.name);
+ for(const s of p.sheets){
+  if(s.k==='full') add('s-full',`<div class="ab clip" style="inset:0"><img class="img zoom" src="${im(s.f)}" alt=""></div>${s.c?`<div class="cap rv" style="--t:700">${tx(s.c)}</div>`:''}${folio(p.name,1)}`,p.name);
+  if(s.k==='row') add('s-row',`<div class="hd rv" style="--t:200">${p.name}</div><div class="grid" style="--cols:${s.cols}">${s.it.map(([f,c],i)=>`<figure><div class="clip wipe" style="--t:${150+i*220}"><img class="img" src="${im(f)}" alt=""></div>${c?`<figcaption class="rv" style="--t:${900+i*200}">${tx(c)}</figcaption>`:''}</figure>`).join('')}</div>${folio(p.name)}`,p.name);
+  if(s.k==='pano') add('s-pano',`<h3>${split(s.h.es,150).replace(/^/,'<span lang="es">')+'</span>'}<span lang="en">${split(s.h.en,150)}</span></h3><div class="note rv" style="--t:700"><p class="body">${tx(s.n)}</p></div><figure class="wrap"><div class="wipe" style="--t:300"><img src="${im(s.f)}" alt="" style="width:100%"></div><figcaption class="rv" style="--t:1200">${tx(s.c)}</figcaption></figure>${folio(p.name)}`,p.name);
+  if(s.k==='split') add('s-split',`<div class="pic clip" style="--w:${s.w}px"><img class="img zoom" src="${im(s.f)}" alt=""></div><div class="txt" style="--w:${s.w}px"><h3><span lang="es">${split(s.h.es,150)}</span><span lang="en">${split(s.h.en,150)}</span></h3><div>${s.p.map(([h,b],i)=>rv(`<h4>${tx(h)}</h4><p class="body">${tx(b)}</p>`,800+i*220)).join('')}</div></div>${folio(p.name)}`,p.name);
+  if(s.k==='tech') add('s-tech',`<div class="hd rv" style="--t:150">${tx(S('Documentación técnica','Technical drawings'))}</div><div class="grid" style="--cols:${s.cols};--rows:${s.rows}">${s.it.map(([f,c,st],i)=>`<figure style="${st||''}"><div class="clip wipe" style="--t:${200+i*240}"><img src="${im(f)}" alt=""></div><figcaption class="rv" style="--t:${1000+i*180}">${tx(c)}</figcaption></figure>`).join('')}</div>${folio(p.name)}`,p.name);
+ }
+}
+add('s-back',`<h2>${split('Hablemos.',150).replace(/^/,'<span lang="es">')}</span><span lang="en">${split('Let’s talk.',150)}</span></h2>
+ <div class="c rv" style="--t:900"><div><em>${tx(S('Correo','Email'))}</em><a href="mailto:santiagomribe@gmail.com">santiagomribe@gmail.com</a></div><div><em>${tx(S('Teléfono / WhatsApp','Phone / WhatsApp'))}</em><a href="tel:+59160898075">+591 60898075</a></div><div><em>${tx(S('Disponibilidad','Availability'))}</em>${tx(S('Tiempo completo, a distancia','Full time, remote'))}</div><div><em>Santiago Gomez Ribera</em>Santa Cruz de la Sierra, Bolivia</div></div>`,'');
+
+// index sheet
+const book=document.getElementById('book');
+book.innerHTML=html.join('');
+const sh=[...book.children], N=sh.length;
+sh[idxAt].innerHTML=`<h2 class="rv" style="--t:100">${tx(S('Índice','Contents'))}</h2><ol>${P.map((p,i)=>`<li class="rv" style="--t:${300+i*140}"><button data-go="${starts[p.id]}"><b>${p.name}</b><span class="k">${p.award?tx(p.award)+', ':''}${tx(p.kick)}</span><span class="n">${String(starts[p.id]+1).padStart(2,'0')}</span></button></li>`).join('')}</ol>${folio('Santiago Gomez Ribera')}`;
+sh.forEach((s,i)=>{const pg=s.querySelector('.pg');if(pg)pg.textContent=String(i+1).padStart(2,'0')});
+// profile title per language
+sh[1].querySelector('h2').innerHTML=`<span lang="es">${split('Perfil',100)}</span><span lang="en">${split('Profile',100)}</span>`;
+
+// fit to screen
+const fit=document.getElementById('fit');
+const resize=()=>{const st=document.getElementById('stage').getBoundingClientRect();
+ const s=Math.min((st.width-32)/1587,(st.height-24)/1123);
+ book.style.transform=`scale(${s})`;fit.style.width=1587*s+'px';fit.style.height=1123*s+'px'};
+new ResizeObserver(resize).observe(document.getElementById('stage'));resize();
+
+// navigation
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,busy=false;
+const cnt=document.getElementById('cnt'),prog=document.getElementById('prog');
+const ui=()=>{cnt.textContent=`${cur+1} / ${N}`;prog.style.width=((cur+1)/N*100)+'%';
+ try{history.replaceState(null,'','#lamina-'+(cur+1))}catch(e){}};
+const go=to=>{
+ if(busy||to===cur||to<0||to>=N)return;
+ document.getElementById('hint').style.opacity=0;
+ const a=sh[cur],b=sh[to];
+ if(rm){a.className=a.className.replace(/ ?(cur|on)/g,'');b.classList.add('cur','on');cur=to;ui();return}
+ busy=true;
+ if(to>cur){ // current page turns away, revealing the next beneath
+  b.classList.add('under');a.classList.add('out');
+  setTimeout(()=>b.classList.add('on'),520);
+  setTimeout(()=>{a.classList.remove('cur','out','on');b.classList.remove('under');b.classList.add('cur');busy=false},960);
+ }else{ // previous page swings back over the current one
+  b.classList.add('top','in');
+  setTimeout(()=>b.classList.add('on'),560);
+  setTimeout(()=>{a.classList.remove('cur','on');b.classList.remove('top','in');b.classList.add('cur');busy=false},960);
+ }
+ cur=to;ui();
+};
+const next=()=>go(cur+1),prev=()=>go(cur-1);
+document.getElementById('next').onclick=next;
+document.getElementById('prev').onclick=prev;
+document.getElementById('idx').onclick=()=>go(idxAt);
+book.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go)});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();next()}
+ if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}if(e.key==='Home')go(0);if(e.key==='End')go(N-1)});
+let wl=0;addEventListener('wheel',e=>{const now=Date.now();if(now-wl<1100||Math.abs(e.deltaY)<12)return;wl=now;e.deltaY>0?next():prev()},{passive:true});
+let tx0=null;addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx0==null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>40)dx<0?next():prev();tx0=null},{passive:true});
+
+// language
+const setLang=l=>{document.documentElement.dataset.lang=l;document.documentElement.lang=l;
+ document.getElementById('b-es').setAttribute('aria-pressed',l==='es');document.getElementById('b-en').setAttribute('aria-pressed',l==='en');
+ try{localStorage.setItem('sgr-lang',l)}catch(e){}};
+document.getElementById('b-es').onclick=()=>setLang('es');
+document.getElementById('b-en').onclick=()=>setLang('en');
+try{const l=localStorage.getItem('sgr-lang');if(l==='en'||l==='es')setLang(l)}catch(e){}
+
+// start
+const m=location.hash.match(/^#lamina-(\d+)$/);cur=m?Math.min(N-1,Math.max(0,+m[1]-1)):0;
+sh[cur].classList.add('cur');ui();
+requestAnimationFrame(()=>setTimeout(()=>sh[cur].classList.add('on'),250));
+}
+</script>
+</body>
+</html>
