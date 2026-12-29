@@ -2,6 +2,7 @@
 <html lang="es" data-lang="es">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Santiago Gomez Ribera — Renders y visualización arquitectónica</title>
 <meta name="description" content="Renders de interiores, recorridos animados y tours 360° para estudios de arquitectura e inmobiliarias. Portafolio interactivo de Santiago Gomez Ribera.">
@@ -28,6 +29,15 @@ body{font:300 16px/1.6 var(--s)}
 img{display:block}
 html[data-lang=es] [lang=en],html[data-lang=en] [lang=es]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* versión de lectura: solo se ve sin JavaScript */
+.js #txt{display:none}
+html:not(.js),html:not(.js) body{height:auto;overflow:auto;background:var(--paper)}
+html:not(.js) body>:not(#txt){display:none!important}
+ #txt{max-width:46em;margin:0 auto;padding:56px 24px 80px;font:400 17px/1.6 var(--s);color:var(--ink)}
+#txt h1,#txt h2,#txt h3,#txt h4,#txt h5{font-family:var(--d);font-weight:400;line-height:1.15;margin:1.6em 0 .4em}
+#txt h1{font-size:46px;margin-top:.2em}#txt h2{font-size:34px}#txt h3{font-size:27px}#txt h4{font-size:21px}#txt h5{font-size:18px}
+#txt p{margin:.5em 0}#txt a{color:inherit;text-underline-offset:4px}#txt ul{margin:.4em 0;padding-left:1.2em}
+#txt dl{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr);gap:4px 18px;margin:1em 0}#txt dt{color:#6b655d}#txt dd{margin:0}
 </style>
 </head>
 <body>
@@ -404,6 +414,19 @@ html.m .pc{left:20px;right:20px;width:auto;bottom:74px}
 html.m .tour.pcon .mp{visibility:hidden}
 </style>
 
+<main id="txt">
+<header><p>Portafolio de visualización arquitectónica</p><h1>Santiago Gomez Ribera</h1><p>Renders &amp; visualización</p><p>Summer Gathering. Desafío Tramontina. Estudiante de Arquitectura, Universidad Privada de Santa Cruz de la Sierra (UPSA).</p><p><a href="https://saintgorry.github.io/en/" hreflang="en">EN</a></p></header>
+<section><h2>Perfil</h2><p><strong>Convierto proyectos ya modelados en renders de interiores y recorridos 360° que tu cliente puede entender y explorar.</strong></p><p>Soy renderista 3D freelance y estudiante de Arquitectura en la UPSA. Mi formación me permite entender el diseño detrás de cada imagen. En 2025 obtuve el primer lugar en el Concurso FADU/UPSA con la Plaza Las Cruces.</p><p>Ofrezco imágenes fijas, recorridos animados, tours interactivos 360°, panorámicas, vistas de día y de noche, y láminas de presentación. Primeras imágenes en 3 a 5 días hábiles, según la cantidad. Modelado 3D e interiorismo se cotizan aparte.</p><dl><dt>Formación</dt><dd>Arquitectura, UPSA, con la Beca CRE “Creando Valor” del 100%. Último año en 2027 (tesis); egreso en 2028</dd><dt>Idiomas</dt><dd>Español, inglés B2+</dd><dt>Disponibilidad</dt><dd>Remoto, por proyecto, en horario compatible con EE. UU.</dd><dt>Flujo de trabajo</dt><dd>Modelo en SketchUp o Revit, render en D5, postproducción en Photoshop e Illustrator</dd></dl><h3>Software</h3><ul><li>SketchUp</li><li>Revit</li><li>AutoCAD</li><li>D5 Render</li><li>Photoshop</li><li>Illustrator</li><li>Excel</li><li>Herramientas de IA (Claude)</li></ul></section>
+<section><h2>Índice</h2>
+<article><h3>Summer Gathering</h3><p>Concurso, Desafío Tramontina</p><p>Inspirado en la esencia de una casa de verano, el proyecto propone una arquitectura abierta donde la luz, la brisa y la vegetación se integran a la vida cotidiana. La cocina deja de ser solo un lugar de trabajo y se convierte en el corazón del hogar: un espacio donde cocinar es una experiencia compartida.</p><h4>Una sola nave</h4><p>Bar, sala de estar, comedor y cocina se suceden en un mismo espacio continuo, abierto a la luz y a la vegetación.</p><dl><dt>Año</dt><dd>2026</dd><dt>Diseño arquitectónico</dt><dd>Santiago Gomez Ribera</dd><dt>Interiorismo</dt><dd>Arq. Fabio Eguez Figueroa</dd><dt>Render y postproducción</dt><dd>Santiago Gomez Ribera</dd><dt>Herramientas</dt><dd>SketchUp, D5 Render, Photoshop, Illustrator</dd><dt>Programa</dt><dd>Bar y sala de estar, cocina principal con isla, cocina de apoyo con coffee station, comedor, galería con jardín y piscina</dd></dl></article>
+<article><h3>Bosque Alto</h3><p>Proyecto académico, Diseño 6, UPSA</p><p>Monoambiente para adultos mayores</p><p>Monoambiente de 47,02 m² dentro del edificio híbrido Bosque Alto, una residencia para adultos mayores en Santa Cruz de la Sierra. El interior está pensado para una persona mayor: ducha a ras de piso con barra de apoyo, revestimientos de madera, mármol veteado en la cocina y piso tipo terrazo.</p><dl><dt>Año</dt><dd>2025</dd><dt>Diseño funcional</dt><dd>Santiago Gomez Ribera</dd><dt>Interiorismo</dt><dd>Arq. Fabio Eguez Figueroa</dd><dt>Render y postproducción</dt><dd>Santiago Gomez Ribera</dd><dt>Herramientas</dt><dd>Revit (edificio), SketchUp (monoambiente), D5 Render, Photoshop, Illustrator</dd><dt>Superficie</dt><dd>47,02 m², altura libre 2,70 m</dd></dl></article>
+<article><h3>Lacquer Office</h3><p>Colaboración de visualización, oficina</p><p>Lacquer Office es un espacio de trabajo concebido bajo una estética de galería contemporánea, donde un volumen monolítico en laca carmín actúa como pieza articuladora: organiza la circulación, integra almacenamiento y divide con precisión las áreas colaborativas de las privadas. La crudeza de la losa reticular expuesta y el piso de terrazo se equilibran con paneles de madera de nogal, acentos de iluminación cálida y mobiliario de líneas esbeltas, dando lugar a una oficina serena, funcional y con un fuerte contraste material.</p><dl><dt>Año</dt><dd>2026</dd><dt>Diseño interior y modelado</dt><dd>Arq. Fabio Eguez Figueroa</dd><dt>Render</dt><dd>Santiago Gomez Ribera</dd><dt>Herramientas</dt><dd>SketchUp, D5 Render</dd></dl></article>
+<article><h3>Departamento 003</h3><p>Colaboración de visualización, interiorismo</p><p>Departamento doble de dos dormitorios, un baño, cocina, comedor y sala, amoblado en estilo contemporáneo. Las áreas sociales combinan tonos neutros con acentos en verde y madera oscura, y una estantería iluminada acompaña la sala.</p><dl><dt>Año</dt><dd>2026</dd><dt>Diseño</dt><dd>Arq. Fabio Eguez Figueroa</dd><dt>Render y postproducción</dt><dd>Santiago Gomez Ribera</dd><dt>Herramientas</dt><dd>SketchUp, D5 Render, Photoshop, Illustrator</dd><dt>Programa</dt><dd>2 dormitorios, 1 baño, cocina, comedor y sala</dd></dl></article>
+<article><h3>Plaza Las Cruces</h3><p>Primer lugar, Concurso FADU/UPSA, diseño urbano</p><p>Nueva plaza para la comunidad de Las Cruces, en Porongo, concebida como un espacio integrador, simbólico y multifuncional. Sus plataformas siguen la pendiente natural del terreno.</p><h4>La cancha como anfiteatro</h4><h5>Graderías</h5><p>La cancha de fútbol se conserva como núcleo por su valor comunitario. Con graderías, escaleras y una malla desmontable se convierte en un anfiteatro al aire libre para actos conmemorativos, religiosos y culturales.</p><h5>Símbolo</h5><p>Bancas y luminarias toman la forma de la cruz: un gesto sutil que evoca la identidad del lugar sin recurrir a lo literal.</p><dl><dt>Resultado</dt><dd>Primer lugar, premio de Bs 7.000</dd><dt>Organización</dt><dd>FADU/UPSA, con el Gobierno Autónomo Municipal de Porongo y Korban Holding Group</dd><dt>Año</dt><dd>2025</dd><dt>Diseño, render y postproducción</dt><dd>Santiago Gomez Ribera</dd><dt>Herramientas</dt><dd>SketchUp, D5 Render, Photoshop, Illustrator</dd><dt>Ubicación</dt><dd>Las Cruces, Porongo, Santa Cruz, Bolivia</dd><dt>Materiales</dt><dd>Piedra laja clara, concreto expuesto, madera oscura</dd></dl></article>
+<article><h3>Café Norma</h3><p>Colaboración de visualización, cafetería</p><p>Cafetería de especialidad de estilo mid-century, con revestimientos de madera cálida, iluminación en rieles y una barra que organiza el salón.</p><dl><dt>Año</dt><dd>2026</dd><dt>Diseño</dt><dd>Arq. Fabio Eguez Figueroa</dd><dt>Render y postproducción</dt><dd>Santiago Gomez Ribera</dd><dt>Herramientas</dt><dd>SketchUp, D5 Render, Photoshop, Illustrator</dd><dt>Uso</dt><dd>Cafetería de especialidad</dd></dl></article>
+</section>
+<section><h2>Hablemos.</h2><p>¿Tienes un interior modelado? Cuéntame qué necesitas mostrar.</p><p><a href="https://wa.me/59160898075?text=Hola%20Santiago%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto.%20Te%20cuento%20un%20poco%3A%20">Escríbeme por WhatsApp</a></p><p><a href="mailto:santiago.gomez.arch@gmail.com?subject=Consulta%20por%20un%20proyecto">Envíame un correo</a></p><dl><dt>Correo</dt><dd><a href="mailto:santiago.gomez.arch@gmail.com">santiago.gomez.arch@gmail.com</a></dd><dt>Teléfono / WhatsApp</dt><dd><a href="tel:+59160898075">+591 60898075</a></dd><dt>Disponibilidad</dt><dd>Remoto, por proyecto</dd><dt>Ciudad</dt><dd>Santa Cruz de la Sierra, Bolivia</dd></dl></section>
+</main>
 <div class="stage" id="stage"><div class="fit" id="fit"><div class="book" id="book"></div></div></div>
 <div class="hint" id="hint"><span class="dk"><span lang="es">Usa las flechas, la rueda o desliza para pasar de lámina</span><span lang="en">Use the arrow keys, scroll or swipe to turn the sheets</span></span><span class="mb"><span lang="es">Desliza para pasar. Toca una imagen para ampliarla</span><span lang="en">Swipe to turn. Tap an image to enlarge it</span></span></div>
 <span class="nm">Santiago Gomez Ribera</span>
@@ -431,6 +454,7 @@ html.m .tour.pcon .mp{visibility:hidden}
 <div class="wait" id="t-wait" role="status" hidden></div>
 <script>
 {
+document.getElementById("txt").remove(); // el portafolio visual reemplaza al texto
 const S=(es,en)=>({es,en});
 const tx=o=>o?`<span lang="es">${o.es}</span><span lang="en">${o.en}</span>`:'';
 const im=f=>`img/${f}.jpg`;
